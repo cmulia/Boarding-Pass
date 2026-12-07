@@ -17,7 +17,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		F3A000000000000000000004 /* F3 Tester.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "F3 Tester.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3A000000000000000000004 /* Boarding Pass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Boarding Pass.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		F3A000000000000000000005 /* F3TesterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = F3TesterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F3A000000000000000000009 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -72,7 +72,7 @@
 		F3A000000000000000000003 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				F3A000000000000000000004 /* F3 Tester.app */,
+				F3A000000000000000000004 /* Boarding Pass.app */,
 				F3A000000000000000000005 /* F3TesterTests.xctest */,
 			);
 			name = Products;
@@ -99,7 +99,7 @@
 			);
 			name = F3Tester;
 			productName = F3Tester;
-			productReference = F3A000000000000000000004 /* F3 Tester.app */;
+			productReference = F3A000000000000000000004 /* Boarding Pass.app */;
 			productType = "com.apple.product-type.application";
 		};
 		F3A000000000000000000020 /* F3TesterTests */ = {
@@ -284,19 +284,19 @@
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "F3 Tester";
+				INFOPLIST_KEY_CFBundleDisplayName = "Boarding Pass";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "F3 Tester saves test logs and results to Desktop/F3 Logs.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Bundles F3 by Michel Machado and contributors (GPL-3.0).";
-				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "F3 Tester writes and verifies test data on the drive you choose.";
+				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "Boarding Pass saves test logs and results to Desktop/F3 Logs.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Free software under GPL-3.0. Bundles F3 by Michel Machado and contributors (GPL-3.0).";
+				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "Boarding Pass writes and verifies test data on the drive you choose.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 3.0;
-				PRODUCT_BUNDLE_IDENTIFIER = au.flux.f3tester;
+				PRODUCT_BUNDLE_IDENTIFIER = au.flux.boardingpass;
 				PRODUCT_MODULE_NAME = F3Tester;
-				PRODUCT_NAME = "F3 Tester";
+				PRODUCT_NAME = "Boarding Pass";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Debug;
@@ -312,20 +312,20 @@
 				ENABLE_APP_SANDBOX = NO;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_KEY_CFBundleDisplayName = "F3 Tester";
+				INFOPLIST_KEY_CFBundleDisplayName = "Boarding Pass";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
-				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "F3 Tester saves test logs and results to Desktop/F3 Logs.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Bundles F3 by Michel Machado and contributors (GPL-3.0).";
-				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "F3 Tester writes and verifies test data on the drive you choose.";
+				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "Boarding Pass saves test logs and results to Desktop/F3 Logs.";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Free software under GPL-3.0. Bundles F3 by Michel Machado and contributors (GPL-3.0).";
+				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "Boarding Pass writes and verifies test data on the drive you choose.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 3.0;
 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
-				PRODUCT_BUNDLE_IDENTIFIER = au.flux.f3tester;
+				PRODUCT_BUNDLE_IDENTIFIER = au.flux.boardingpass;
 				PRODUCT_MODULE_NAME = F3Tester;
-				PRODUCT_NAME = "F3 Tester";
+				PRODUCT_NAME = "Boarding Pass";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
 			name = Release;
@@ -340,10 +340,10 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = au.flux.f3tester.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = au.flux.boardingpass.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/F3 Tester.app/Contents/MacOS/F3 Tester";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Boarding Pass.app/Contents/MacOS/Boarding Pass";
 			};
 			name = Debug;
 		};
@@ -357,10 +357,10 @@
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = YES;
 				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = au.flux.f3tester.tests;
+				PRODUCT_BUNDLE_IDENTIFIER = au.flux.boardingpass.tests;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = NO;
-				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/F3 Tester.app/Contents/MacOS/F3 Tester";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Boarding Pass.app/Contents/MacOS/Boarding Pass";
 			};
 			name = Release;
 		};

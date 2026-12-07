@@ -81,6 +81,12 @@ enum F3Parse {
 
     // MARK: - diskutil
 
+    /// A whole physical disk such as "disk4" (no partition suffix).
+    static func isWholeDiskIdentifier(_ s: String?) -> Bool {
+        guard let s else { return false }
+        return re(#"^disk[0-9]+$"#).firstMatch(in: s, range: s.fullRange) != nil
+    }
+
     static func isDiskIdentifier(_ s: String?) -> Bool {
         guard let s else { return false }
         return re(#"^disk[0-9]+(?:s[0-9]+)*$"#).firstMatch(in: s, range: s.fullRange) != nil
@@ -106,6 +112,7 @@ struct DiskInfo: Equatable {
     var mountPoint: String?
     var volumeUUID: String?
     var volumeName: String?
+    var mediaName: String?
     var protocolName: String?
     var location: String?
     var removable: String?
@@ -115,6 +122,7 @@ struct DiskInfo: Equatable {
     var physicalStores: [String] = []
     var volumeFreeSpace: Int64 = 0
     var volumeTotalSpace: Int64 = 0
+    var diskSize: Int64 = 0
 
     static func parse(_ text: String) -> DiskInfo {
         var fields: [String: String] = [:]
@@ -143,6 +151,7 @@ struct DiskInfo: Equatable {
                         mountPoint: field("Mount Point"),
                         volumeUUID: field("Volume UUID"),
                         volumeName: field("Volume Name"),
+                        mediaName: field("Device / Media Name"),
                         protocolName: field("Protocol"),
                         location: field("Device Location"),
                         removable: field("Removable Media"),
@@ -151,7 +160,14 @@ struct DiskInfo: Equatable {
                         isVirtual: fields["Virtual Or Physical"] == "Virtual",
                         physicalStores: stores,
                         volumeFreeSpace: bytes("Volume Free Space"),
-                        volumeTotalSpace: bytes("Volume Total Space"))
+                        volumeTotalSpace: bytes("Volume Total Space"),
+                        diskSize: bytes("Disk Size"))
+    }
+
+    /// The whole-disk device of the Mac's own SD card slot.
+    var isBuiltInSDWholeDisk: Bool {
+        location == "Internal" && protocolName == "Secure Digital" && removable == "Removable" && !isVirtual
+            && F3Parse.isWholeDiskIdentifier(deviceIdentifier)
     }
 
     /// A partition on the Mac's own SD card slot.
@@ -170,5 +186,88 @@ extension String {
     subscript(r: NSRange) -> String {
         guard let range = Range(r, in: self) else { return "" }
         return String(self[range])
+    }
+}
+
+/// A partition as listed by `diskutil list -plist /dev/diskN`.
+struct PartitionEntry: Equatable {
+    var identifier: String
+    var volumeName: String?
+    var mountPoint: String?
+    var size: Int64
+}
+
+extension F3Parse {
+    /// Partitions of `wholeDisk` from `diskutil list -plist` output.
+    static func partitions(ofDisk wholeDisk: String, listPlist: Data) -> [PartitionEntry] {
+        guard let root = try? PropertyListSerialization.propertyList(from: listPlist, format: nil) as? [String: Any],
+              let all = root["AllDisksAndPartitions"] as? [[String: Any]],
+              let disk = all.first(where: { $0["DeviceIdentifier"] as? String == wholeDisk }) else { return [] }
+        let parts = (disk["Partitions"] as? [[String: Any]] ?? []) + (disk["APFSVolumes"] as? [[String: Any]] ?? [])
+        return parts.compactMap { p in
+            guard let id = p["DeviceIdentifier"] as? String else { return nil }
+            return PartitionEntry(identifier: id, volumeName: p["VolumeName"] as? String,
+                                  mountPoint: p["MountPoint"] as? String,
+                                  size: (p["Size"] as? NSNumber)?.int64Value ?? 0)
+        }
+    }
+}
+
+/// File systems offered when erasing a drive before the test.
+enum EraseFormat: String, CaseIterable, Identifiable {
+    case exfat, fat32, hfs
+
+    var id: String { rawValue }
+
+    var label: String {
+        switch self {
+        case .exfat: "exFAT (Mac, Windows, most cameras)"
+        case .fat32: "MS-DOS (FAT32) (older cameras, ≤ 32 GB cards)"
+        case .hfs: "Mac OS Extended (Journaled)"
+        }
+    }
+
+    var shortName: String {
+        switch self {
+        case .exfat: "exFAT"
+        case .fat32: "FAT32"
+        case .hfs: "Mac OS Extended"
+        }
+    }
+
+    /// Name `diskutil eraseDisk` expects.
+    var diskutilName: String {
+        switch self {
+        case .exfat: "ExFAT"
+        case .fat32: "MS-DOS FAT32"
+        case .hfs: "JHFS+"
+        }
+    }
+
+    /// Partition map: MBR is what cameras and card readers expect.
+    var scheme: String { self == .hfs ? "GPT" : "MBR" }
+
+    var maxNameLength: Int {
+        switch self {
+        case .exfat: 15
+        case .fat32: 11
+        case .hfs: 27
+        }
+    }
+
+    /// Keeps letters, digits, space, "_" and "-", trims, enforces the length limit,
+    /// uppercases for FAT32, and falls back to "UNTITLED".
+    func sanitizedName(_ raw: String) -> String {
+        let allowed = CharacterSet.alphanumerics.union(CharacterSet(charactersIn: " _-"))
+        var name = String(String.UnicodeScalarView(raw.unicodeScalars.filter { $0.isASCII && allowed.contains($0) }))
+        name = String(name.trimmingCharacters(in: .whitespaces).prefix(maxNameLength))
+            .trimmingCharacters(in: .whitespaces)
+        if self == .fat32 { name = name.uppercased() }
+        return name.isEmpty ? "UNTITLED" : name
+    }
+
+    /// Arguments for /usr/sbin/diskutil. `wholeDisk` must be a whole-disk identifier like "disk4".
+    func diskutilArguments(name: String, wholeDisk: String) -> [String] {
+        ["eraseDisk", diskutilName, sanitizedName(name), scheme, "/dev/" + wholeDisk]
     }
 }

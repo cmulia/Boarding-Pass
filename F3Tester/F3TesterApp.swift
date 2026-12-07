@@ -7,7 +7,7 @@ struct F3TesterApp: App {
     @StateObject private var session = TestSession.shared
 
     var body: some Scene {
-        Window("F3 Tester", id: "main") {
+        Window("Boarding Pass", id: "main") {
             ContentView()
                 .environmentObject(session)
         }

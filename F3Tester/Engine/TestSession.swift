@@ -16,6 +16,16 @@ final class TestSession: ObservableObject {
         let name: String
         let free: Int64
         let capacity: Int64
+        /// The physical disk "Erase drive first" would wipe, or nil if erasing isn't allowed.
+        var eraseDisk: WholeDisk?
+        /// Why erasing isn't offered for this drive.
+        var eraseBlockedReason: String?
+    }
+
+    struct EraseRequest {
+        let disk: WholeDisk
+        let format: EraseFormat
+        let name: String
     }
 
     struct Outcome {
@@ -35,6 +45,10 @@ final class TestSession: ObservableObject {
     @Published var alert: (title: String, message: String)?
     @Published var candidate: Candidate?
     @Published var assetID = ""
+    @Published var eraseFirst = false
+    @Published var eraseFormat = EraseFormat.exfat
+    @Published var eraseName = ""
+    @Published var erasing = false
 
     @Published var phaseText = "Preparing…"
     @Published var infoText = ""
@@ -73,11 +87,11 @@ final class TestSession: ObservableObject {
 
     func chooseDrive() {
         guard Self.toolsDirectory != nil else {
-            alert = ("F3 not found", "The bundled f3write/f3read tools are missing. Reinstall F3 Tester, or in Terminal run: brew install f3")
+            alert = ("F3 not found", "The bundled f3write/f3read tools are missing. Reinstall Boarding Pass, or in Terminal run: brew install f3")
             return
         }
         let panel = NSOpenPanel()
-        panel.title = "F3 Tester: Choose a card or drive"
+        panel.title = "Boarding Pass: Choose a card or drive"
         panel.directoryURL = URL(fileURLWithPath: "/Volumes")
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
@@ -93,12 +107,22 @@ final class TestSession: ObservableObject {
             guard !uuid.isEmpty, d.mountPoint == vol, FileManager.default.isWritableFile(atPath: vol) else {
                 throw F3Error("Choose the top level of a writable external volume with a volume UUID, not a folder.")
             }
-            try VolumeGuard(device: device, uuid: uuid).check(vol)
-            guard d.volumeFreeSpace >= 1_048_576 else { throw F3Error("Cannot confirm at least 1 MiB free on this volume.") }
-            candidate = Candidate(volumePath: vol, device: device, uuid: uuid,
-                                  name: d.volumeName ?? url.lastPathComponent,
-                                  free: d.volumeFreeSpace, capacity: d.volumeTotalSpace)
+            let g = VolumeGuard(device: device, uuid: uuid)
+            try g.check(vol)
+            var eraseDisk: WholeDisk?, blocked: String?
+            do { eraseDisk = try g.eraseTarget(for: d) } catch { blocked = error.localizedDescription }
+            // A nearly full drive can still be tested if it will be erased first.
+            guard d.volumeFreeSpace >= 1_048_576 || eraseDisk != nil else {
+                throw F3Error("Cannot confirm at least 1 MiB free on this volume.")
+            }
+            let name = d.volumeName ?? url.lastPathComponent
+            candidate = Candidate(volumePath: vol, device: device, uuid: uuid, name: name,
+                                  free: d.volumeFreeSpace, capacity: d.volumeTotalSpace,
+                                  eraseDisk: eraseDisk, eraseBlockedReason: blocked)
             assetID = ""
+            eraseFirst = false
+            eraseFormat = .exfat
+            eraseName = EraseFormat.exfat.sanitizedName(name)
             screen = .confirm
         } catch {
             alert = ("Test not started", error.localizedDescription)
@@ -115,13 +139,35 @@ final class TestSession: ObservableObject {
     func start() {
         guard let c = candidate, let tools = Self.toolsDirectory else { return }
         let asset = assetID.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !eraseFirst, c.free < 1_048_576 {
+            alert = ("Not enough free space", "This drive has less than 1 MiB free. Tick “Erase drive first”, or free up space.")
+            return
+        }
+        var erase: EraseRequest?
+        if eraseFirst {
+            guard let disk = c.eraseDisk else { return }
+            let name = eraseFormat.sanitizedName(eraseName)
+            let ask = NSAlert()
+            ask.alertStyle = .critical
+            ask.messageText = "Erase \(disk.mediaName)?"
+            let size = ByteCountFormatter.string(fromByteCount: disk.size, countStyle: .decimal)
+            let vols = disk.volumes.isEmpty ? "" : "\n\nVolumes that will be deleted: " + disk.volumes.joined(separator: ", ")
+            ask.informativeText = "Everything on \(disk.identifier) (\(size)) will be permanently deleted and the drive "
+                + "reformatted as \(eraseFormat.shortName) named “\(name)”. This cannot be undone.\(vols)"
+            ask.addButton(withTitle: "Cancel")
+            let eraseButton = ask.addButton(withTitle: "Erase and Test")
+            eraseButton.hasDestructiveAction = true
+            guard ask.runModal() == .alertSecondButtonReturn else { return }
+            erase = EraseRequest(disk: disk, format: eraseFormat, name: name)
+        }
         locked { stopFlag = false }
         stopRequested = false
         phaseText = "Preparing…"; infoText = ""; timeText = ""; overall = 0
         outcome = nil; canClean = false; statusText = ""; cleanupTarget = nil
+        erasing = erase != nil
         screen = .running
         DispatchQueue.global(qos: .userInitiated).async {
-            self.run(c, asset: asset, tools: tools)
+            self.run(c, erase: erase, asset: asset, tools: tools)
         }
     }
 
@@ -143,8 +189,48 @@ final class TestSession: ObservableObject {
 
     private func ui(_ block: @escaping () -> Void) { DispatchQueue.main.async(execute: block) }
 
+    /// Optional erase step, then the test on the (possibly new) volume.
+    private func run(_ c: Candidate, erase: EraseRequest?, asset: String, tools: String) {
+        guard let erase else { return runTest(c, asset: asset, tools: tools, eraseNote: "") }
+        ui {
+            self.phaseText = "Erasing \(erase.disk.mediaName)…"
+            self.infoText = "Formatting \(erase.disk.identifier) as \(erase.format.shortName) “\(erase.name)”"
+            self.timeText = "Usually takes a few seconds"
+        }
+        do {
+            let fresh = try performErase(c, erase)
+            ui { self.erasing = false }
+            runTest(fresh, asset: asset, tools: tools,
+                    eraseNote: " | Erased as \(erase.format.shortName) \"\(erase.name)\" before test")
+        } catch {
+            let message = "Erase failed: " + error.localizedDescription
+            ui {
+                self.erasing = false
+                self.alert = ("Test not started", message)
+                self.screen = .start
+            }
+        }
+    }
+
+    /// Re-verifies the drive, erases its whole physical disk, and returns the new volume as a candidate.
+    private func performErase(_ c: Candidate, _ erase: EraseRequest) throws -> Candidate {
+        let g = VolumeGuard(device: c.device, uuid: c.uuid)
+        let d = try g.check(c.volumePath)
+        guard try g.eraseTarget(for: d).identifier == erase.disk.identifier else {
+            throw F3Error("The drive changed since it was chosen. Nothing was erased.")
+        }
+        try Shell.run("/usr/sbin/diskutil", erase.format.diskutilArguments(name: erase.name, wholeDisk: erase.disk.identifier))
+
+        let n = try VolumeGuard.mountedVolume(on: erase.disk.identifier)
+        guard let device = n.deviceIdentifier, let mount = n.mountPoint else { throw F3Error("The erased drive did not mount.") }
+        let uuid = (n.volumeUUID ?? "").uppercased()
+        try VolumeGuard(device: device, uuid: uuid).check(mount)
+        return Candidate(volumePath: mount, device: device, uuid: uuid, name: n.volumeName ?? erase.name,
+                         free: n.volumeFreeSpace, capacity: n.volumeTotalSpace)
+    }
+
     // swiftlint:disable:next function_body_length
-    private func run(_ c: Candidate, asset: String, tools: String) {
+    private func runTest(_ c: Candidate, asset: String, tools: String, eraseNote: String) {
         let fm = FileManager.default
         let g = VolumeGuard(device: c.device, uuid: c.uuid)
         let runDate = Date()
@@ -245,7 +331,7 @@ final class TestSession: ObservableObject {
             try fm.createDirectory(atPath: logDir, withIntermediateDirectories: true)
             let h = try Files.openForAppend(logDir + "/" + stem + ".log")
             log = h
-            Files.append(h, "Volume: \(c.name) | UUID: \(c.uuid) | Asset: \(asset) | Start: \(runDate)\n")
+            Files.append(h, "Volume: \(c.name) | UUID: \(c.uuid) | Asset: \(asset) | Start: \(runDate)\(eraseNote)\n")
 
             if fm.fileExists(atPath: work) {
                 throw F3Error("F3-Tester-Work already exists. Do not start a second test. After any previous test "

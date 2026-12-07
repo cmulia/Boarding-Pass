@@ -1,4 +1,4 @@
-# F3 Tester
+# Boarding Pass
 
 A small native macOS app that tests SD cards and USB drives for fake capacity
 and bad sectors with [F3](https://github.com/AltraMayor/f3) (Fight Flash Fraud),
@@ -9,9 +9,11 @@ Logs and a running `f3_results.csv` are saved to `~/Desktop/F3 Logs`.
 
 ## Install
 
-1. Download `F3-Tester-x.y.pkg` from the [Releases](../../releases) page.
+1. Download `Boarding-Pass-x.y.pkg` from the [Releases](../../releases) page.
 2. Double-click it and follow the installer. The app goes into **Applications**.
-3. Open **F3 Tester**, click **Choose drive…**, and pick the card or drive.
+3. Open **Boarding Pass**, click **Choose drive…**, and pick the card or drive.
+4. Optionally tick **Erase and format the whole drive first** (exFAT, FAT32 or
+   Mac OS Extended). This wipes the drive and then tests its full capacity.
 
 Works on macOS 13 or later, on both Apple Silicon and Intel. F3 is built in, so you
 don't need Homebrew.
@@ -49,6 +51,13 @@ The device ID and volume UUID are re-checked before every step, including
 across the remount. The app refuses to start if an old `F3-Tester-Work` folder
 exists. Cleanup removes only the `NNN.h2w` files from the current run.
 
+Erasing is off by default and has extra rules:
+
+- It's only offered when the volume sits on exactly one physical disk.
+- That disk must be external+physical or the built-in SD slot, and never the startup disk.
+- The chosen volume is re-verified before the erase, and the new volume must pass the same checks before testing.
+- A separate confirmation lists every volume that will be deleted.
+
 ## Releasing
 
 One-time setup, with an Apple Developer Program membership:
@@ -72,13 +81,23 @@ scripts/release.sh
 The script builds Release (universal) and signs with Developer ID plus the
 hardened runtime. It wraps the app in a signed `.pkg` that installs to
 /Applications, notarizes it, staples the ticket, and runs a Gatekeeper check.
-Upload `dist/F3-Tester-<version>.pkg` to a GitHub Release.
+Upload `dist/Boarding-Pass-<version>.pkg` to a GitHub Release, together with the
+`f3-*.tar.gz` and `argp-*.tar.gz` source archives the script puts next to it
+(the GPL requires the bundled F3 source to be available alongside the app).
 `LOCAL=1 scripts/release.sh` makes an unsigned local test package instead.
 
 ## License / third-party
+
+Boarding Pass is free software, licensed under the **GNU General Public License
+v3.0** (see [`LICENSE`](LICENSE)). You may use, change and share it under those
+terms. It comes with no warranty.
 
 The app bundles unmodified **F3 10.0** by Michel Machado and contributors,
 licensed **GPL-3.0**. Source: <https://github.com/AltraMayor/f3/tree/v10.0>.
 It also bundles **argp-standalone 1.5.0** (LGPL), statically linked into the F3
 tools. Source: <https://github.com/argp-standalone/argp-standalone/tree/1.5.0>.
-F3's license is included in the app at `Contents/Resources/F3-LICENSE.txt`.
+F3's license and a third-party notice are included in the app at
+`Contents/Resources/F3-LICENSE.txt` and `THIRD-PARTY-NOTICES.txt`.
+
+Boarding Pass only runs `f3write`/`f3read` as separate programs; it does not
+contain or link F3 code. Boarding Pass is not affiliated with the F3 project.

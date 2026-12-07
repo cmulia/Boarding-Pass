@@ -1,0 +1,25 @@
+Boarding Pass — third-party software
+=====================================
+
+Boarding Pass is a graphical front end. The actual media testing is done by the
+separate command-line programs f3write and f3read, which are bundled unmodified
+in Contents/Helpers and run as separate processes.
+
+F3 (Fight Flash Fraud) 10.0
+  Copyright Michel Machado and contributors
+  License: GNU General Public License v3.0 (full text: F3-LICENSE.txt in this folder)
+  Source:  https://github.com/AltraMayor/f3/tree/v10.0
+           Also attached, as f3-10.0.tar.gz, to every Boarding Pass release at
+           https://github.com/cmulia/F3-Tester/releases
+
+argp-standalone 1.5.0 (statically linked into f3write and f3read)
+  Copyright Free Software Foundation, Inc.
+  License: GNU Library General Public License v2 or later
+           https://www.gnu.org/licenses/old-licenses/lgpl-2.0.html
+  Source:  https://github.com/argp-standalone/argp-standalone/tree/1.5.0
+           Also attached, as argp-1.5.0.tar.gz, to every Boarding Pass release.
+
+The exact build steps for both are in scripts/build-f3.sh in the Boarding Pass
+source repository, so you can rebuild and replace the bundled tools yourself.
+
+These programs come with NO WARRANTY, to the extent permitted by law.

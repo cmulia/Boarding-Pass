@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>AllDisks</key>
+	<array>
+		<string>disk9</string>
+		<string>disk9s1</string>
+	</array>
+	<key>AllDisksAndPartitions</key>
+	<array>
+		<dict>
+			<key>Content</key>
+			<string>FDisk_partition_scheme</string>
+			<key>DeviceIdentifier</key>
+			<string>disk9</string>
+			<key>OSInternal</key>
+			<false/>
+			<key>Partitions</key>
+			<array>
+				<dict>
+					<key>Content</key>
+					<string>Windows_NTFS</string>
+					<key>DeviceIdentifier</key>
+					<string>disk9s1</string>
+					<key>MountPoint</key>
+					<string>/Volumes/F3TEST</string>
+					<key>Size</key>
+					<integer>67060224</integer>
+					<key>VolumeName</key>
+					<string>F3TEST</string>
+					<key>VolumeUUID</key>
+					<string>076C61A5-3ADC-3F76-B495-71279C67E40C</string>
+				</dict>
+			</array>
+			<key>Size</key>
+			<integer>67108864</integer>
+		</dict>
+	</array>
+	<key>VolumesFromDisks</key>
+	<array>
+		<string>F3TEST</string>
+	</array>
+	<key>WholeDisks</key>
+	<array>
+		<string>disk9</string>
+	</array>
+</dict>
+</plist>
