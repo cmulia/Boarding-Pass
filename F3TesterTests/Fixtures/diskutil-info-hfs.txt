@@ -1,0 +1,41 @@
+   Device Identifier:         disk8s1
+   Device Node:               /dev/disk8s1
+   Whole:                     No
+   Part of Whole:             disk8
+
+   Volume Name:               F3FX
+   Mounted:                   Yes
+   Mount Point:               /Volumes/F3FX
+
+   Partition Type:            Apple_HFS
+   File System Personality:   HFS+
+   Type (Bundle):             hfs
+   Name (User Visible):       Mac OS Extended
+   Owners:                    Disabled
+
+   OS Can Be Installed:       No
+   Media Type:                Generic
+   Protocol:                  Disk Image
+   SMART Status:              Not Supported
+   Volume UUID:               00000000-0000-4000-8000-000000000001
+   Disk / Partition UUID:     00000000-0000-4000-8000-000000000002
+   Partition Offset:          20480 Bytes (40 512-Byte-Device-Blocks)
+
+   Disk Size:                 41.9 MB (41902080 Bytes) (exactly 81840 512-Byte-Units)
+   Device Block Size:         512 Bytes
+
+   Volume Total Space:        41.9 MB (41902080 Bytes) (exactly 81840 512-Byte-Units)
+   Volume Used Space:         978.9 KB (978944 Bytes) (exactly 1912 512-Byte-Units) (2.3%)
+   Volume Free Space:         40.9 MB (40923136 Bytes) (exactly 79928 512-Byte-Units) (97.7%)
+   Allocation Block Size:     4096 Bytes
+
+   Media OS Use Only:         No
+   Media Read-Only:           No
+   Volume Read-Only:          No
+
+   Device Location:           External
+   Removable Media:           Removable
+   Media Removal:             Software-Activated
+
+   Solid State:               Info not available
+

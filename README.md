@@ -1,0 +1,84 @@
+# F3 Tester
+
+A small native macOS app that tests SD cards and USB drives for fake capacity
+and bad sectors with [F3](https://github.com/AltraMayor/f3) (Fight Flash Fraud),
+with no Terminal needed. It writes test data to the drive's free space, remounts
+it, reads everything back, and shows **PASS / FAIL / NEED TESTING**.
+
+Logs and a running `f3_results.csv` are saved to `~/Desktop/F3 Logs`.
+
+## Install
+
+1. Download `F3-Tester-x.y.pkg` from the [Releases](../../releases) page.
+2. Double-click it and follow the installer. The app goes into **Applications**.
+3. Open **F3 Tester**, click **Choose drive…**, and pick the card or drive.
+
+Works on macOS 13 or later, on both Apple Silicon and Intel. F3 is built in, so you
+don't need Homebrew.
+
+> ⚠️ Back up anything on the drive first. F3 only fills *free* space, but a fake
+> or failing card can lose data. For a full-capacity test, use an empty drive.
+
+## Developing
+
+Open `F3Tester.xcodeproj` in Xcode and press **⌘R** to run or **⌘U** to test.
+
+The first build downloads and checksum-verifies the F3 10.0 and
+argp-standalone sources, then builds universal `f3write`/`f3read` into
+`build/f3-cache`. This takes a few seconds. Later builds reuse the cache. Debug
+builds are signed to run locally, so no certificate is needed.
+
+| Path | What it is |
+|---|---|
+| `F3Tester/F3TesterApp.swift` | App entry point, window, quit guard while a test runs |
+| `F3Tester/Views/ContentView.swift` | SwiftUI screens: start → confirm → running → result |
+| `F3Tester/Engine/TestSession.swift` | The test workflow: write, remount, verify, logs, CSV, cleanup |
+| `F3Tester/Engine/System.swift` | Running `diskutil`, and `VolumeGuard`, the safety checks that refuse anything but an external/removable volume |
+| `F3Tester/Engine/F3Parse.swift` | Pure parsing and verdict logic (unit-tested) |
+| `F3TesterTests/` | Unit tests plus real F3 and diskutil output fixtures |
+| `scripts/build-f3.sh` | Builds and caches the bundled F3 tools (Xcode runs it in the *Embed F3 tools* phase) |
+| `scripts/release.sh` | Builds a signed, notarized installer `.pkg` |
+
+Safety rules the app enforces before writing anything:
+
+- It must be the top level of a mounted volume under `/Volumes`.
+- The volume must be writable.
+- The volume must sit on an external physical disk or the built-in SD slot.
+
+The device ID and volume UUID are re-checked before every step, including
+across the remount. The app refuses to start if an old `F3-Tester-Work` folder
+exists. Cleanup removes only the `NNN.h2w` files from the current run.
+
+## Releasing
+
+One-time setup, with an Apple Developer Program membership:
+
+1. **Certificates:** *Developer ID Application* and *Developer ID Installer*,
+   installed in the login keychain. Create them in Xcode → Settings → Accounts
+   → Manage Certificates, or at developer.apple.com.
+2. **Notary credentials:** create an app-specific password at
+   [account.apple.com](https://account.apple.com), then run:
+   ```bash
+   xcrun notarytool store-credentials F3Tester --apple-id "YOUR_APPLE_ID" --team-id "YOUR_TEAM_ID"
+   ```
+
+To ship a version, bump **Version** (and **Build**) in the F3Tester target's
+General tab, then run:
+
+```bash
+scripts/release.sh
+```
+
+The script builds Release (universal) and signs with Developer ID plus the
+hardened runtime. It wraps the app in a signed `.pkg` that installs to
+/Applications, notarizes it, staples the ticket, and runs a Gatekeeper check.
+Upload `dist/F3-Tester-<version>.pkg` to a GitHub Release.
+`LOCAL=1 scripts/release.sh` makes an unsigned local test package instead.
+
+## License / third-party
+
+The app bundles unmodified **F3 10.0** by Michel Machado and contributors,
+licensed **GPL-3.0**. Source: <https://github.com/AltraMayor/f3/tree/v10.0>.
+It also bundles **argp-standalone 1.5.0** (LGPL), statically linked into the F3
+tools. Source: <https://github.com/argp-standalone/argp-standalone/tree/1.5.0>.
+F3's license is included in the app at `Contents/Resources/F3-LICENSE.txt`.

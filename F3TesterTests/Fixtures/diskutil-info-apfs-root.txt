@@ -1,0 +1,64 @@
+   Device Identifier:         disk3s1s1
+   Device Node:               /dev/disk3s1s1
+   Whole:                     No
+   Part of Whole:             disk3
+
+   Volume Name:               Macintosh HD
+   Mounted:                   Yes
+   Mount Point:               /
+
+   Partition Type:            00000000-0000-4000-8000-000000000001
+   File System Personality:   APFS
+   Type (Bundle):             apfs
+   Name (User Visible):       APFS
+   Owners:                    Enabled
+
+   OS Can Be Installed:       No
+   Booter Disk:               disk3s2
+   Recovery Disk:             disk3s3
+   Media Type:                Generic
+   Protocol:                  Apple Fabric
+   SMART Status:              Verified
+   Volume UUID:               00000000-0000-4000-8000-000000000002
+   Disk / Partition UUID:     00000000-0000-4000-8000-000000000002
+
+   Disk Size:                 2.0 TB (1994956021760 Bytes) (exactly 3896398480 512-Byte-Units)
+   Device Block Size:         4096 Bytes
+
+   Volume Used Space:         13.8 GB (13840773120 Bytes) (exactly 27032760 512-Byte-Units)
+   Container Total Space:     2.0 TB (1994956021760 Bytes) (exactly 3896398480 512-Byte-Units)
+   Container Free Space:      1.1 TB (1110637469696 Bytes) (exactly 2169213808 512-Byte-Units)
+   Allocation Block Size:     4096 Bytes
+
+   Media OS Use Only:         No
+   Media Read-Only:           Yes
+   Volume Read-Only:          Yes (read-only mount flag set)
+
+   Device Location:           Internal
+   Removable Media:           Fixed
+
+   Solid State:               Yes
+   Hardware AES Support:      Yes
+
+   This disk is an APFS Volume Snapshot.  APFS Information:
+   APFS Snapshot Name:        com.apple.os.update-SNAPSHOT
+   APFS Snapshot UUID:        00000000-0000-4000-8000-000000000002
+   APFS Container:            disk3
+   APFS Physical Store:       disk0s2
+   APFS Volume Group:         00000000-0000-4000-8000-000000000003
+   Encrypted:                 No
+   FileVault:                 Yes
+   Sealed:                    Broken
+   Locked:                    No
+
+   APFS Snapshots are defined upon this APFS Volume.  Snapshot list:
+   Snapshot UUID:             00000000-0000-4000-8000-000000000002
+   Name:                      com.apple.os.update-SNAPSHOT
+   XID:                       458
+   Snapshot UUID:             00000000-0000-4000-8000-000000000004
+   Name:                      com.apple.os.update-SNAPSHOT
+   XID:                       515034
+   Snapshot UUID:             00000000-0000-4000-8000-000000000005
+   Name:                      com.apple.os.update-MSUPrepareUpdate
+   XID:                       515041
+
