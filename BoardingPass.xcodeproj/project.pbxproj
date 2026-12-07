@@ -287,7 +287,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Boarding Pass";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "Boarding Pass saves test logs and results to Desktop/F3 Logs.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Free software under GPL-3.0. Bundles F3 by Michel Machado and contributors (GPL-3.0).";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Made by Chris Mulia. © 2026 Chris Mulia. Free software under GPL-3.0. Uses F3 by Michel Machado and contributors (GPL-3.0).";
 				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "Boarding Pass writes and verifies test data on the drive you choose.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -316,7 +316,7 @@
 				INFOPLIST_KEY_CFBundleDisplayName = "Boarding Pass";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSDesktopFolderUsageDescription = "Boarding Pass saves test logs and results to Desktop/F3 Logs.";
-				INFOPLIST_KEY_NSHumanReadableCopyright = "Free software under GPL-3.0. Bundles F3 by Michel Machado and contributors (GPL-3.0).";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Made by Chris Mulia. © 2026 Chris Mulia. Free software under GPL-3.0. Uses F3 by Michel Machado and contributors (GPL-3.0).";
 				INFOPLIST_KEY_NSRemovableVolumesUsageDescription = "Boarding Pass writes and verifies test data on the drive you choose.";
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

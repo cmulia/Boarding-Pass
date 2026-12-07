@@ -1,19 +1,38 @@
-Boarding Pass — third-party software
+Boarding Pass — credits and licenses
 =====================================
+
+Boarding Pass
+  Made by Chris Mulia.
+  Copyright (C) 2026 Chris Mulia
+  License: GNU General Public License v3.0 (full text: F3-LICENSE.txt in this
+           folder; it is the same GPL-3.0 text F3 uses)
+  Source:  https://github.com/cmulia/Boarding-Pass
+
+  Boarding Pass is free software: you can redistribute it and/or modify it
+  under the terms of the GNU General Public License as published by the Free
+  Software Foundation, version 3. It is distributed WITHOUT ANY WARRANTY;
+  without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+  PARTICULAR PURPOSE. See the GNU General Public License for more details.
 
 Boarding Pass is a graphical front end. The actual media testing is done by the
 separate command-line programs f3write and f3read, which are bundled unmodified
-in Contents/Helpers and run as separate processes.
+in Contents/Helpers and run as separate processes. Thank you to the people who
+made them.
 
 F3 (Fight Flash Fraud) 10.0
-  Copyright Michel Machado and contributors
-  License: GNU General Public License v3.0 (full text: F3-LICENSE.txt in this folder)
+  Created by Michel Machado (GitHub: AltraMayor), with contributions from the
+  F3 community.
+  Copyright (C) Michel Machado and contributors
+  License: GNU General Public License v3.0 (full text: F3-LICENSE.txt)
+  Project: https://github.com/AltraMayor/f3
+  Docs:    https://fight-flash-fraud.readthedocs.io/
   Source:  https://github.com/AltraMayor/f3/tree/v10.0
            Also attached, as f3-10.0.tar.gz, to every Boarding Pass release at
            https://github.com/cmulia/Boarding-Pass/releases
 
 argp-standalone 1.5.0 (statically linked into f3write and f3read)
-  Copyright Free Software Foundation, Inc.
+  Copyright (C) Free Software Foundation, Inc. Originally written by Miles Bader
+  as part of the GNU C Library; packaged as argp-standalone by its maintainers.
   License: GNU Library General Public License v2 or later
            https://www.gnu.org/licenses/old-licenses/lgpl-2.0.html
   Source:  https://github.com/argp-standalone/argp-standalone/tree/1.5.0
@@ -22,4 +41,4 @@ argp-standalone 1.5.0 (statically linked into f3write and f3read)
 The exact build steps for both are in scripts/build-f3.sh in the Boarding Pass
 source repository, so you can rebuild and replace the bundled tools yourself.
 
-These programs come with NO WARRANTY, to the extent permitted by law.
+Boarding Pass is not affiliated with or endorsed by the F3 project.

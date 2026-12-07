@@ -116,7 +116,13 @@ Upload `dist/Boarding-Pass-<version>.pkg` to a GitHub Release, together with the
 (the GPL requires the bundled F3 source to be available alongside the app).
 `LOCAL=1 scripts/release.sh` makes an unsigned local test package instead.
 
-## License / third-party
+## Credits and license
+
+Made by **Chris Mulia**.
+
+The actual testing is done by **[F3](https://github.com/AltraMayor/f3)**
+(Fight Flash Fraud), created by **Michel Machado** ([AltraMayor](https://github.com/AltraMayor))
+with contributions from the F3 community. Thank you!
 
 Boarding Pass is free software, licensed under the **GNU General Public License
 v3.0** (see [`LICENSE`](LICENSE)). You may use, change and share it under those
@@ -127,7 +133,7 @@ licensed **GPL-3.0**. Source: <https://github.com/AltraMayor/f3/tree/v10.0>.
 It also bundles **argp-standalone 1.5.0** (LGPL), statically linked into the F3
 tools. Source: <https://github.com/argp-standalone/argp-standalone/tree/1.5.0>.
 F3's license and a third-party notice are included in the app at
-`Contents/Resources/F3-LICENSE.txt` and `THIRD-PARTY-NOTICES.txt`.
+`Contents/Resources/F3-LICENSE.txt` and `THIRD-PARTY-NOTICES.txt` (all credits and licenses).
 
 Boarding Pass only runs `f3write`/`f3read` as separate programs; it does not
 contain or link F3 code. Boarding Pass is not affiliated with the F3 project.
