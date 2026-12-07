@@ -1,3 +1,5 @@
+<p align="center"><img src="Design/icon.png" width="160" alt="Boarding Pass icon"></p>
+
 # Boarding Pass
 
 A small native macOS app that tests SD cards and USB drives for fake capacity
@@ -70,6 +72,7 @@ builds are signed to run locally, so no certificate is needed.
 | `BoardingPassTests/` | Unit tests plus real F3 and diskutil output fixtures |
 | `scripts/build-f3.sh` | Builds and caches the bundled F3 tools (Xcode runs it in the *Embed F3 tools* phase) |
 | `scripts/release.sh` | Builds a signed, notarized installer `.pkg` |
+| `Design/icon.svg` | App icon source. Run `scripts/render-icon.sh` after editing it (needs `brew install librsvg`) |
 
 Safety rules the app enforces before writing anything:
 
