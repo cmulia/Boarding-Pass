@@ -62,7 +62,9 @@ final class TestSession: ObservableObject {
 
     var isRunning: Bool { screen == .running }
 
-    private let workDirName = "F3-Tester-Work"
+    private let workDirName = "Boarding-Pass-Work"
+    /// Work folder name used before the rename; a leftover one also blocks a new run.
+    private let legacyWorkDirName = "F3-Tester-Work"
     private let lock = NSLock()
     private var child: Process?
     private var stopFlag = false
@@ -333,8 +335,8 @@ final class TestSession: ObservableObject {
             log = h
             Files.append(h, "Volume: \(c.name) | UUID: \(c.uuid) | Asset: \(asset) | Start: \(runDate)\(eraseNote)\n")
 
-            if fm.fileExists(atPath: work) {
-                throw F3Error("F3-Tester-Work already exists. Do not start a second test. After any previous test "
+            if let existing = [workDirName, legacyWorkDirName].first(where: { fm.fileExists(atPath: vol + "/" + $0) }) {
+                throw F3Error("\(existing) already exists. Do not start a second test. After any previous test "
                     + "has stopped, remove its work folder manually and try again.")
             }
             try fm.createDirectory(atPath: work, withIntermediateDirectories: false)

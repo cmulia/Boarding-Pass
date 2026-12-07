@@ -1,5 +1,5 @@
 import XCTest
-@testable import F3Tester
+@testable import BoardingPass
 
 /// Fixtures in Fixtures/ are real output captured from F3 10.0 and diskutil
 /// (UUIDs replaced with placeholders).

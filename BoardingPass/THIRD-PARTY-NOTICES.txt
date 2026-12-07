@@ -10,7 +10,7 @@ F3 (Fight Flash Fraud) 10.0
   License: GNU General Public License v3.0 (full text: F3-LICENSE.txt in this folder)
   Source:  https://github.com/AltraMayor/f3/tree/v10.0
            Also attached, as f3-10.0.tar.gz, to every Boarding Pass release at
-           https://github.com/cmulia/F3-Tester/releases
+           https://github.com/cmulia/Boarding-Pass/releases
 
 argp-standalone 1.5.0 (statically linked into f3write and f3read)
   Copyright Free Software Foundation, Inc.

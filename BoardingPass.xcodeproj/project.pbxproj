@@ -12,25 +12,25 @@
 			containerPortal = F3A000000000000000000001 /* Project object */;
 			proxyType = 1;
 			remoteGlobalIDString = F3A000000000000000000010;
-			remoteInfo = F3Tester;
+			remoteInfo = BoardingPass;
 		};
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		F3A000000000000000000004 /* Boarding Pass.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Boarding Pass.app"; sourceTree = BUILT_PRODUCTS_DIR; };
-		F3A000000000000000000005 /* F3TesterTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = F3TesterTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		F3A000000000000000000005 /* BoardingPassTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = BoardingPassTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		F3A000000000000000000009 /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
-		F3A000000000000000000006 /* F3Tester */ = {
+		F3A000000000000000000006 /* BoardingPass */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = F3Tester;
+			path = BoardingPass;
 			sourceTree = "<group>";
 		};
-		F3A000000000000000000007 /* F3TesterTests */ = {
+		F3A000000000000000000007 /* BoardingPassTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			path = F3TesterTests;
+			path = BoardingPassTests;
 			sourceTree = "<group>";
 		};
 		F3A000000000000000000008 /* scripts */ = {
@@ -62,8 +62,8 @@
 			isa = PBXGroup;
 			children = (
 				F3A000000000000000000009 /* README.md */,
-				F3A000000000000000000006 /* F3Tester */,
-				F3A000000000000000000007 /* F3TesterTests */,
+				F3A000000000000000000006 /* BoardingPass */,
+				F3A000000000000000000007 /* BoardingPassTests */,
 				F3A000000000000000000008 /* scripts */,
 				F3A000000000000000000003 /* Products */,
 			);
@@ -73,7 +73,7 @@
 			isa = PBXGroup;
 			children = (
 				F3A000000000000000000004 /* Boarding Pass.app */,
-				F3A000000000000000000005 /* F3TesterTests.xctest */,
+				F3A000000000000000000005 /* BoardingPassTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -81,9 +81,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		F3A000000000000000000010 /* F3Tester */ = {
+		F3A000000000000000000010 /* BoardingPass */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F3A000000000000000000040 /* Build configuration list for PBXNativeTarget "F3Tester" */;
+			buildConfigurationList = F3A000000000000000000040 /* Build configuration list for PBXNativeTarget "BoardingPass" */;
 			buildPhases = (
 				F3A000000000000000000011 /* Sources */,
 				F3A000000000000000000012 /* Frameworks */,
@@ -95,16 +95,16 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				F3A000000000000000000006 /* F3Tester */,
+				F3A000000000000000000006 /* BoardingPass */,
 			);
-			name = F3Tester;
-			productName = F3Tester;
+			name = BoardingPass;
+			productName = BoardingPass;
 			productReference = F3A000000000000000000004 /* Boarding Pass.app */;
 			productType = "com.apple.product-type.application";
 		};
-		F3A000000000000000000020 /* F3TesterTests */ = {
+		F3A000000000000000000020 /* BoardingPassTests */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = F3A000000000000000000050 /* Build configuration list for PBXNativeTarget "F3TesterTests" */;
+			buildConfigurationList = F3A000000000000000000050 /* Build configuration list for PBXNativeTarget "BoardingPassTests" */;
 			buildPhases = (
 				F3A000000000000000000021 /* Sources */,
 				F3A000000000000000000022 /* Frameworks */,
@@ -116,11 +116,11 @@
 				F3A000000000000000000024 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
-				F3A000000000000000000007 /* F3TesterTests */,
+				F3A000000000000000000007 /* BoardingPassTests */,
 			);
-			name = F3TesterTests;
-			productName = F3TesterTests;
-			productReference = F3A000000000000000000005 /* F3TesterTests.xctest */;
+			name = BoardingPassTests;
+			productName = BoardingPassTests;
+			productReference = F3A000000000000000000005 /* BoardingPassTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
 		};
 /* End PBXNativeTarget section */
@@ -142,7 +142,7 @@
 					};
 				};
 			};
-			buildConfigurationList = F3A000000000000000000030 /* Build configuration list for PBXProject "F3Tester" */;
+			buildConfigurationList = F3A000000000000000000030 /* Build configuration list for PBXProject "BoardingPass" */;
 			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
@@ -156,8 +156,8 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				F3A000000000000000000010 /* F3Tester */,
-				F3A000000000000000000020 /* F3TesterTests */,
+				F3A000000000000000000010 /* BoardingPass */,
+				F3A000000000000000000020 /* BoardingPassTests */,
 			);
 		};
 /* End PBXProject section */
@@ -221,7 +221,7 @@
 /* Begin PBXTargetDependency section */
 		F3A000000000000000000024 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			target = F3A000000000000000000010 /* F3Tester */;
+			target = F3A000000000000000000010 /* BoardingPass */;
 			targetProxy = F3A000000000000000000025 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
@@ -295,7 +295,7 @@
 				);
 				MARKETING_VERSION = 3.0;
 				PRODUCT_BUNDLE_IDENTIFIER = au.flux.boardingpass;
-				PRODUCT_MODULE_NAME = F3Tester;
+				PRODUCT_MODULE_NAME = BoardingPass;
 				PRODUCT_NAME = "Boarding Pass";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
@@ -325,7 +325,7 @@
 				MARKETING_VERSION = 3.0;
 				OTHER_CODE_SIGN_FLAGS = "--timestamp";
 				PRODUCT_BUNDLE_IDENTIFIER = au.flux.boardingpass;
-				PRODUCT_MODULE_NAME = F3Tester;
+				PRODUCT_MODULE_NAME = BoardingPass;
 				PRODUCT_NAME = "Boarding Pass";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 			};
@@ -368,7 +368,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		F3A000000000000000000030 /* Build configuration list for PBXProject "F3Tester" */ = {
+		F3A000000000000000000030 /* Build configuration list for PBXProject "BoardingPass" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F3A000000000000000000031 /* Debug */,
@@ -377,7 +377,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F3A000000000000000000040 /* Build configuration list for PBXNativeTarget "F3Tester" */ = {
+		F3A000000000000000000040 /* Build configuration list for PBXNativeTarget "BoardingPass" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F3A000000000000000000041 /* Debug */,
@@ -386,7 +386,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		F3A000000000000000000050 /* Build configuration list for PBXNativeTarget "F3TesterTests" */ = {
+		F3A000000000000000000050 /* Build configuration list for PBXNativeTarget "BoardingPassTests" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F3A000000000000000000051 /* Debug */,

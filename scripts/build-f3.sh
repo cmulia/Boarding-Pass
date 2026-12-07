@@ -21,7 +21,7 @@ fi
 # Work in a space-free temp dir because F3's Makefile can't handle spaces in paths.
 export PATH=/usr/bin:/bin:/usr/sbin:/sbin
 unset CFLAGS LDFLAGS CPPFLAGS CC ARCHS SDKROOT MACOSX_DEPLOYMENT_TARGET
-TMP="$(mktemp -d /tmp/f3tester-build.XXXXXX)"
+TMP="$(mktemp -d /tmp/boardingpass-build.XXXXXX)"
 trap 'rm -rf "$TMP"' EXIT
 CC="clang -arch arm64 -arch x86_64 -mmacosx-version-min=11.0"
 

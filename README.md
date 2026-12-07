@@ -10,7 +10,7 @@ it, reads everything back, and shows **PASS / FAIL / NEED TESTING**.
 You need a Mac with macOS 13 Ventura or later, Apple Silicon or Intel.
 F3 is built in, so you don't need Homebrew or Terminal.
 
-1. Open the **[latest release](https://github.com/cmulia/F3-Tester/releases/latest)**.
+1. Open the **[latest release](https://github.com/cmulia/Boarding-Pass/releases/latest)**.
 2. Under **Assets**, click **`Boarding-Pass-<version>.pkg`**. It downloads to
    your **Downloads** folder.
 3. Double-click the downloaded `.pkg`. The installer opens.
@@ -53,7 +53,7 @@ drive to test it. Logs and a running `f3_results.csv` are saved to
 
 ## Developing
 
-Open `F3Tester.xcodeproj` in Xcode and press **⌘R** to run or **⌘U** to test.
+Open `BoardingPass.xcodeproj` in Xcode and press **⌘R** to run or **⌘U** to test.
 
 The first build downloads and checksum-verifies the F3 10.0 and
 argp-standalone sources, then builds universal `f3write`/`f3read` into
@@ -62,12 +62,12 @@ builds are signed to run locally, so no certificate is needed.
 
 | Path | What it is |
 |---|---|
-| `F3Tester/F3TesterApp.swift` | App entry point, window, quit guard while a test runs |
-| `F3Tester/Views/ContentView.swift` | SwiftUI screens: start → confirm → running → result |
-| `F3Tester/Engine/TestSession.swift` | The test workflow: write, remount, verify, logs, CSV, cleanup |
-| `F3Tester/Engine/System.swift` | Running `diskutil`, and `VolumeGuard`, the safety checks that refuse anything but an external/removable volume |
-| `F3Tester/Engine/F3Parse.swift` | Pure parsing and verdict logic (unit-tested) |
-| `F3TesterTests/` | Unit tests plus real F3 and diskutil output fixtures |
+| `BoardingPass/BoardingPassApp.swift` | App entry point, window, quit guard while a test runs |
+| `BoardingPass/Views/ContentView.swift` | SwiftUI screens: start → confirm → running → result |
+| `BoardingPass/Engine/TestSession.swift` | The test workflow: write, remount, verify, logs, CSV, cleanup |
+| `BoardingPass/Engine/System.swift` | Running `diskutil`, and `VolumeGuard`, the safety checks that refuse anything but an external/removable volume |
+| `BoardingPass/Engine/F3Parse.swift` | Pure parsing and verdict logic (unit-tested) |
+| `BoardingPassTests/` | Unit tests plus real F3 and diskutil output fixtures |
 | `scripts/build-f3.sh` | Builds and caches the bundled F3 tools (Xcode runs it in the *Embed F3 tools* phase) |
 | `scripts/release.sh` | Builds a signed, notarized installer `.pkg` |
 
@@ -78,7 +78,7 @@ Safety rules the app enforces before writing anything:
 - The volume must sit on an external physical disk or the built-in SD slot.
 
 The device ID and volume UUID are re-checked before every step, including
-across the remount. The app refuses to start if an old `F3-Tester-Work` folder
+across the remount. The app refuses to start if an old `Boarding-Pass-Work` folder
 exists. Cleanup removes only the `NNN.h2w` files from the current run.
 
 Erasing is off by default and has extra rules:
@@ -98,10 +98,10 @@ One-time setup, with an Apple Developer Program membership:
 2. **Notary credentials:** create an app-specific password at
    [account.apple.com](https://account.apple.com), then run:
    ```bash
-   xcrun notarytool store-credentials F3Tester --apple-id "YOUR_APPLE_ID" --team-id "YOUR_TEAM_ID"
+   xcrun notarytool store-credentials BoardingPass --apple-id "YOUR_APPLE_ID" --team-id "YOUR_TEAM_ID"
    ```
 
-To ship a version, bump **Version** (and **Build**) in the F3Tester target's
+To ship a version, bump **Version** (and **Build**) in the BoardingPass target's
 General tab, then run:
 
 ```bash

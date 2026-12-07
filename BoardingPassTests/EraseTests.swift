@@ -1,5 +1,5 @@
 import XCTest
-@testable import F3Tester
+@testable import BoardingPass
 
 /// Erase is destructive, so the command it builds and the parsing it relies on are pinned down here.
 /// Fixtures: `diskutil list -plist` captured right after erasing a throwaway disk image.

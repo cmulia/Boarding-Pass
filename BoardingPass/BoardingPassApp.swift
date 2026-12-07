@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 @main
-struct F3TesterApp: App {
+struct BoardingPassApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @StateObject private var session = TestSession.shared
 

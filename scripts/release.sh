@@ -6,12 +6,12 @@
 #
 # Settings (environment variables):
 #   TEAM_ID         Apple team ID (default V59R4VU8R4)
-#   NOTARY_PROFILE  keychain profile from `xcrun notarytool store-credentials` (default F3Tester)
+#   NOTARY_PROFILE  keychain profile from `xcrun notarytool store-credentials` (default BoardingPass; falls back to the older F3Tester profile)
 # Version numbers come from the Xcode project (MARKETING_VERSION / CURRENT_PROJECT_VERSION).
 set -euo pipefail
 
 TEAM_ID="${TEAM_ID:-V59R4VU8R4}"
-NOTARY_PROFILE="${NOTARY_PROFILE:-F3Tester}"
+NOTARY_PROFILE="${NOTARY_PROFILE:-}"
 LOCAL="${LOCAL:-0}"
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -21,7 +21,7 @@ cd "$ROOT"
 
 step() { printf '\n==> %s\n' "$*"; }
 
-settings="$(xcodebuild -project F3Tester.xcodeproj -target F3Tester -configuration Release -showBuildSettings 2>/dev/null)"
+settings="$(xcodebuild -project BoardingPass.xcodeproj -target BoardingPass -configuration Release -showBuildSettings 2>/dev/null)"
 setting() { awk -F' = ' -v k="$1" '$1 ~ "^ *"k"$" {print $2; exit}' <<<"$settings"; }
 VERSION="$(setting MARKETING_VERSION)"
 BUILD="$(setting CURRENT_PROJECT_VERSION)"
@@ -39,7 +39,7 @@ fi
 
 step "Building Boarding Pass $VERSION ($BUILD), Release, universal"
 rm -rf "$WORK"
-xcodebuild -project F3Tester.xcodeproj -scheme F3Tester -configuration Release -destination "generic/platform=macOS" \
+xcodebuild -project BoardingPass.xcodeproj -scheme BoardingPass -configuration Release -destination "generic/platform=macOS" \
   -derivedDataPath "$WORK/DerivedData" ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
   "${SIGN_ARGS[@]}" clean build -quiet
 APP="$WORK/DerivedData/Build/Products/Release/Boarding Pass.app"
@@ -70,6 +70,10 @@ else
   productbuild --distribution "$WORK/distribution.xml" --package-path "$WORK" "$PKG"
 fi
 
+if [ "$LOCAL" != 1 ] && [ -z "$NOTARY_PROFILE" ]; then
+  NOTARY_PROFILE=BoardingPass
+  xcrun notarytool history --keychain-profile BoardingPass >/dev/null 2>&1 || NOTARY_PROFILE=F3Tester
+fi
 if [ "$LOCAL" != 1 ]; then
   step "Notarizing with Apple (usually a few minutes)"
   xcrun notarytool submit "$PKG" --keychain-profile "$NOTARY_PROFILE" --wait
