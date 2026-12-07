@@ -5,21 +5,51 @@ and bad sectors with [F3](https://github.com/AltraMayor/f3) (Fight Flash Fraud),
 with no Terminal needed. It writes test data to the drive's free space, remounts
 it, reads everything back, and shows **PASS / FAIL / NEED TESTING**.
 
-Logs and a running `f3_results.csv` are saved to `~/Desktop/F3 Logs`.
+## Download and install
 
-## Install
+You need a Mac with macOS 13 Ventura or later, Apple Silicon or Intel.
+F3 is built in, so you don't need Homebrew or Terminal.
 
-1. Download `Boarding-Pass-x.y.pkg` from the [Releases](../../releases) page.
-2. Double-click it and follow the installer. The app goes into **Applications**.
-3. Open **Boarding Pass**, click **Choose drive…**, and pick the card or drive.
-4. Optionally tick **Erase and format the whole drive first** (exFAT, FAT32 or
-   Mac OS Extended). This wipes the drive and then tests its full capacity.
+1. Open the **[latest release](https://github.com/cmulia/F3-Tester/releases/latest)**.
+2. Under **Assets**, click **`Boarding-Pass-<version>.pkg`**. It downloads to
+   your **Downloads** folder.
+3. Double-click the downloaded `.pkg`. The installer opens.
+4. Click **Continue**, then **Install**. Enter your Mac password or use
+   Touch ID when asked, then click **Close**. macOS may offer to move the
+   installer to the Bin (Trash); that's fine.
+5. Open **Boarding Pass** from **Applications**, Launchpad or Spotlight
+   (⌘-Space, type "Boarding Pass").
 
-Works on macOS 13 or later, on both Apple Silicon and Intel. F3 is built in, so you
-don't need Homebrew.
+The installer is signed and notarized by Apple, so macOS opens it without a
+security warning. If you ever see "Apple could not verify…", you didn't get it
+from the Releases page above. Delete that copy.
 
-> ⚠️ Back up anything on the drive first. F3 only fills *free* space, but a fake
-> or failing card can lose data. For a full-capacity test, use an empty drive.
+## Test a card or drive
+
+1. Plug in the SD card or USB drive.
+2. In Boarding Pass, click **Choose drive…**. In the window that opens, select the
+   card (it appears under **Locations** in the sidebar), then click **Select drive**.
+3. Check the drive name and size. Optionally type an asset ID (such as `SD-07`) to
+   label the log.
+4. Optionally tick **Erase and format the whole drive first** and choose exFAT, FAT32
+   or Mac OS Extended. This **deletes everything** on the drive and then tests its
+   full capacity. You'll be asked to confirm.
+5. Click **Start test** (or **Erase and Test…**). Don't unplug the drive until it
+   finishes. Large cards can take a few hours.
+6. Read the result: **PASS**, **FAIL** (fake or faulty: don't use it) or
+   **NEED TESTING** (the test couldn't finish cleanly: run it again).
+   **Remove test files…** deletes the test data from the drive.
+
+The first time, macOS may ask whether Boarding Pass may access your Desktop folder
+and removable volumes. Click **Allow**: it saves logs to the Desktop and needs the
+drive to test it. Logs and a running `f3_results.csv` are saved to
+`~/Desktop/F3 Logs`.
+
+> ⚠️ Back up anything on the drive first. Without erasing, F3 only fills *free*
+> space, but a fake or failing card can still lose data.
+
+**To uninstall,** drag **Boarding Pass** from Applications to the Bin (Trash). Delete
+`~/Desktop/F3 Logs` too if you don't need the logs.
 
 ## Developing
 
