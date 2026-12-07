@@ -47,6 +47,9 @@ APP="$WORK/DerivedData/Build/Products/Release/Boarding Pass.app"
 step "Verifying app"
 codesign --verify --deep --strict --verbose=1 "$APP"
 lipo -info "$APP/Contents/MacOS/Boarding Pass" "$APP/Contents/Helpers/f3write" "$APP/Contents/Helpers/f3read"
+if codesign -d --entitlements - "$APP" 2>/dev/null | grep -q get-task-allow; then
+  echo "error: app has the get-task-allow (debugging) entitlement; Apple will refuse to notarize it"; exit 1
+fi
 codesign -dvv "$APP" 2>&1 | grep -E '^(Authority|TeamIdentifier|Timestamp)=' || true
 
 step "Building installer package"
